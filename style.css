@@ -1,7 +1,6 @@
 /*======================================================
 INDIRA'S KITCHEN
 Premium Bakery Website
-Author: ChatGPT
 ======================================================*/
 
 
@@ -712,6 +711,7 @@ transform:translateY(0);
 .gallery-grid img:nth-child(6){ transition-delay:.6s; }
 .gallery-grid img:nth-child(7){ transition-delay:.72s; }
 .gallery-grid img:nth-child(8){ transition-delay:.84s; }
+
 /*======================================================
 QUICK FEATURES
 ======================================================*/
@@ -1199,6 +1199,7 @@ BUTTON EFFECT
 transform:scale(.95);
 
 }
+
 /*======================================================
 ABOUT SECTION
 ======================================================*/
@@ -3321,6 +3322,62 @@ border-top:1px solid #333;
 
 
 /*======================================================
+HOLIDAY HOURS (FOOTER)
+======================================================*/
+
+.holiday-hours{
+margin-top:22px;
+padding-top:18px;
+border-top:1px dashed rgba(198,142,23,.4);
+}
+
+.holiday-hours h4{
+color:var(--primary);
+font-size:1rem;
+font-weight:700;
+margin-bottom:12px;
+letter-spacing:.3px;
+}
+
+.holiday-item{
+margin-bottom:12px;
+background:rgba(255,255,255,.05);
+padding:10px 14px;
+border-radius:12px;
+border-left:3px solid var(--primary);
+}
+
+.holiday-item:last-child{
+margin-bottom:0;
+}
+
+.holiday-header{
+display:flex;
+align-items:center;
+gap:8px;
+margin-bottom:4px;
+}
+
+.holiday-header i{
+color:var(--primary);
+font-size:.85rem;
+}
+
+.holiday-header strong{
+color:#fff;
+font-size:.92rem;
+font-weight:700;
+}
+
+.holiday-detail{
+color:#ccc;
+font-size:.84rem;
+margin:0;
+line-height:1.4;
+}
+
+
+/*======================================================
 BACK TO TOP
 ======================================================*/
 
@@ -3844,49 +3901,359 @@ font-size:.95rem;
     }
 
 }
+
 /*======================================================
-HOLIDAY HOURS (FOOTER)
+CHRISTMAS / HOLIDAY PROMOTION (2x$20)
 ======================================================*/
-.holiday-hours {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px dashed rgba(198, 142, 23, 0.4);
+
+/* Product card holiday highlight */
+.product-card-holiday {
+    position: relative;
+    border: 2px solid rgba(198, 142, 23, 0.45);
+    box-shadow: 0 10px 30px rgba(198, 142, 23, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.holiday-hours h4 {
-    color: var(--primary);
-    font-size: 1rem;
+
+.product-card-holiday:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(198, 142, 23, 0.22);
+}
+
+.badge-holiday {
+    background: linear-gradient(135deg, #b71c1c, #d32f2f) !important;
+    color: #ffffff !important;
     font-weight: 700;
-    margin-bottom: 12px;
-    letter-spacing: .3px;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.4);
 }
-.holiday-item {
-    margin-bottom: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 10px 14px;
-    border-radius: 12px;
-    border-left: 3px solid var(--primary);
+
+.price-discount-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
 }
-.holiday-item:last-child {
-    margin-bottom: 0;
+
+.price-discount-wrap .old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 1.05rem;
+    font-weight: 500;
 }
-.holiday-header {
+
+.btn-holiday-cart {
+    background: linear-gradient(135deg, #b71c1c, #c68e17) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-weight: 700;
+}
+
+.btn-holiday-cart:hover {
+    background: linear-gradient(135deg, #8e1515, #a77712) !important;
+    transform: translateY(-2px);
+}
+
+/* Floating Promo Button */
+.promo-float-btn {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    z-index: 9998;
+    background: linear-gradient(135deg, #b71c1c, #d32f2f);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 50px;
+    padding: 11px 18px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 4px;
+    box-shadow: 0 10px 26px rgba(183, 28, 28, 0.45);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: promoFloatPulse 2.8s infinite;
 }
-.holiday-header i {
-    color: var(--primary);
-    font-size: 0.85rem;
+
+.promo-float-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 32px rgba(183, 28, 28, 0.6);
+    background: linear-gradient(135deg, #c68e17, #e5a93b);
 }
-.holiday-header strong {
-    color: #fff;
-    font-size: 0.92rem;
+
+.promo-float-btn i {
+    font-size: 1.15rem;
+}
+
+@keyframes promoFloatPulse {
+    0%, 100% {
+        box-shadow: 0 8px 22px rgba(183, 28, 28, 0.45);
+        transform: translateY(0);
+    }
+    50% {
+        box-shadow: 0 12px 28px rgba(198, 142, 23, 0.65);
+        transform: translateY(-3px);
+    }
+}
+
+/* Promo Pop-up Modal */
+.promo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 10, 5, 0.72);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.promo-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.promo-modal-content {
+    background: #ffffff;
+    border-radius: 26px;
+    max-width: 640px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    animation: promoModalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes promoModalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-promo-modal {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    z-index: 15;
+    transition: all 0.25s ease;
+}
+
+.close-promo-modal:hover {
+    background: #b71c1c;
+    transform: rotate(90deg) scale(1.08);
+}
+
+.promo-holiday-badge {
+    background: linear-gradient(135deg, #b71c1c, #d32f2f, #c68e17);
+    color: #ffffff;
+    text-align: center;
+    padding: 11px 16px;
     font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(183, 28, 28, 0.3);
 }
-.holiday-detail {
-    color: #ccc;
-    font-size: 0.84rem;
+
+.promo-body {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    background: #ffffff;
+}
+
+.promo-image-wrap {
+    position: relative;
+    height: 100%;
+    min-height: 250px;
+    background: #fdfaf7;
+    overflow: hidden;
+}
+
+.promo-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.promo-modal-content:hover .promo-image-wrap img {
+    transform: scale(1.04);
+}
+
+.promo-ribbon {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #c68e17, #e5a93b);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    letter-spacing: 0.5px;
+}
+
+.promo-details {
+    padding: 24px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.promo-details h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #3b2210;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.promo-offer-box {
+    background: #fdf8f0;
+    border: 1.5px dashed #c68e17;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.promo-deal-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #b71c1c;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.promo-offer-highlight h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #3b2210;
     margin: 0;
-    line-height: 1.4;
+}
+
+.promo-deal-sub {
+    font-size: 0.82rem;
+    color: #666;
+    font-weight: 600;
+    margin: 3px 0 0;
+}
+
+.promo-description {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 14px;
+}
+
+.promo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.promo-add-cart-btn {
+    background: linear-gradient(135deg, #c68e17, #d49f2b);
+    color: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(198, 142, 23, 0.35);
+}
+
+.promo-add-cart-btn:hover {
+    background: linear-gradient(135deg, #a77712, #c68e17);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(198, 142, 23, 0.45);
+}
+
+.promo-whatsapp-btn {
+    background: #25D366;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+}
+
+.promo-whatsapp-btn:hover {
+    background: #20bd5a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+}
+
+.promo-footnote {
+    font-size: 0.74rem;
+    color: #888;
+    line-height: 1.35;
+    margin: 0;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .promo-body {
+        grid-template-columns: 1fr;
+    }
+    .promo-image-wrap {
+        height: 160px;
+        min-height: 160px;
+    }
+    .promo-details {
+        padding: 18px 16px 16px;
+    }
+    .promo-details h2 {
+        font-size: 1.25rem;
+    }
+    .promo-offer-highlight h3 {
+        font-size: 1.12rem;
+    }
+    .promo-float-btn {
+        bottom: 20px;
+        left: 15px;
+        padding: 9px 14px;
+        font-size: 0.82rem;
+    }
 }
