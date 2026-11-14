@@ -33,15 +33,19 @@ closeCart.addEventListener("click", () => {
 
 const modal = document.getElementById("contact-modal");
 const contactBtn = document.getElementById("contact-button");
-const closeModal = document.querySelector(".close-modal");
+const closeModal = modal ? modal.querySelector(".close-modal") : null;
 
-contactBtn.addEventListener("click", () => {
-    modal.classList.add("active");
-});
+if (contactBtn && modal) {
+    contactBtn.addEventListener("click", () => {
+        modal.classList.add("active");
+    });
+}
 
-closeModal.addEventListener("click", () => {
-    modal.classList.remove("active");
-});
+if (closeModal && modal) {
+    closeModal.addEventListener("click", () => {
+        modal.classList.remove("active");
+    });
+}
 
 // cerrar clic fuera del modal
 window.addEventListener("click", (e) => {
@@ -415,7 +419,7 @@ addButtons.forEach(button => {
     button.addEventListener("click", () => {
 
         const id = button.dataset.id;
-        const name = button.dataset.name;
+        const name = (currentLang === "en" && button.dataset.nameEn) ? button.dataset.nameEn : button.dataset.name;
         const price = parseFloat(button.dataset.price);
 
         addToCart(id, name, price);
@@ -780,3 +784,92 @@ window.addEventListener("click", (e) => {
         cart.classList.remove("active");
     }
 });
+
+
+//==============================
+// PROMOCIÓN NAVIDEÑA (POP-UP & MODAL)
+//==============================
+
+const promoModal = document.getElementById("promo-modal");
+const closePromoModalBtn = document.getElementById("close-promo-modal");
+const promoFloatBtn = document.getElementById("promo-float-btn");
+const promoAddCartBtn = document.getElementById("promo-add-cart");
+
+function openPromoModal() {
+    if (!promoModal) return;
+    promoModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closePromoModal() {
+    if (!promoModal) return;
+    promoModal.classList.remove("active");
+    document.body.style.overflow = "";
+    try {
+        sessionStorage.setItem("promo_navidad_dismissed", "true");
+    } catch (err) {
+        // sessionStorage fallback
+    }
+}
+
+// Auto-abrir pop-up al cargar la página si no ha sido descartado en la sesión
+window.addEventListener("load", () => {
+    let dismissed = false;
+    try {
+        dismissed = sessionStorage.getItem("promo_navidad_dismissed") === "true";
+    } catch (err) {
+        dismissed = false;
+    }
+
+    if (!dismissed) {
+        setTimeout(() => {
+            openPromoModal();
+        }, 1200);
+    }
+});
+
+// Botón de cerrar (X)
+if (closePromoModalBtn) {
+    closePromoModalBtn.addEventListener("click", closePromoModal);
+}
+
+// Cerrar al hacer clic en el backdrop oscuro
+if (promoModal) {
+    promoModal.addEventListener("click", (e) => {
+        if (e.target === promoModal) {
+            closePromoModal();
+        }
+    });
+}
+
+// Cerrar con la tecla Escape
+window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && promoModal && promoModal.classList.contains("active")) {
+        closePromoModal();
+    }
+});
+
+// Botón flotante para reabrir la promoción en cualquier momento
+if (promoFloatBtn) {
+    promoFloatBtn.addEventListener("click", openPromoModal);
+}
+
+// Botón "Agregar Promo al Carrito" dentro del pop-up
+if (promoAddCartBtn) {
+    promoAddCartBtn.addEventListener("click", () => {
+        const id = promoAddCartBtn.dataset.id || "promo-navidad-2x20";
+        const name = (currentLang === "en" && promoAddCartBtn.dataset.nameEn)
+            ? promoAddCartBtn.dataset.nameEn
+            : (promoAddCartBtn.dataset.name || "Promo Navideña 2x$20 (8 oz)");
+        const price = parseFloat(promoAddCartBtn.dataset.price || 20);
+
+        addToCart(id, name, price);
+        closePromoModal();
+
+        // Abre el carrito para que el cliente vea la promo añadida
+        const cart = document.getElementById("cart");
+        if (cart) {
+            cart.classList.add("active");
+        }
+    });
+}
