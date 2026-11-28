@@ -857,10 +857,10 @@ if (promoFloatBtn) {
 // Botón "Agregar Promo al Carrito" dentro del pop-up
 if (promoAddCartBtn) {
     promoAddCartBtn.addEventListener("click", () => {
-        const id = promoAddCartBtn.dataset.id || "promo-navidad-2x20";
+        const id = promoAddCartBtn.dataset.id || "promo-navidad-3x20";
         const name = (currentLang === "en" && promoAddCartBtn.dataset.nameEn)
             ? promoAddCartBtn.dataset.nameEn
-            : (promoAddCartBtn.dataset.name || "Promo Navideña 2x$20 (8 oz)");
+            : (promoAddCartBtn.dataset.name || "Promo Navideña 3x$20 (8 oz)");
         const price = parseFloat(promoAddCartBtn.dataset.price || 20);
 
         addToCart(id, name, price);
