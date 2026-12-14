@@ -1,4 +1,7 @@
 
+//==============================
+// MENU HAMBURGUESA
+//==============================
 
 const hamburger = document.querySelector(".hamburger");
 const navLinks = document.querySelector(".nav-links");
@@ -782,4 +785,3 @@ window.addEventListener("click", (e) => {
         cart.classList.remove("active");
     }
 });
-```
